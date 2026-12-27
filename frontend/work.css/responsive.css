@@ -1,0 +1,40 @@
+/* KishanMitre — Responsive Adjustments */
+
+@media (max-width: 1024px) {
+  .km-chart-wrapper {
+    height: 270px;
+  }
+}
+
+@media (max-width: 768px) {
+  .km-chart-wrapper {
+    height: 240px;
+  }
+
+  .km-chat-messages {
+    height: 260px;
+  }
+
+  .km-msg-bot,
+  .km-msg-user {
+    max-width: 92%;
+  }
+
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .km-chart-wrapper {
+    height: 220px;
+  }
+
+  .km-table th,
+  .km-table td {
+    padding: 0.6rem 0.65rem;
+    font-size: 0.78rem;
+  }
+}

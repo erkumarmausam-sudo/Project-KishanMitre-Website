@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KishanMitre — Smart Crop Price &amp; Mandi Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              50: '#ECFDF5',
+              600: '#059669',
+              700: '#047857',
+              900: '#064E3B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="km-glass-header border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center space-x-2.5 shrink-0">
+        <span class="text-2xl" aria-hidden="true">🌾</span>
+        <div class="flex flex-col leading-none">
+          <span class="font-extrabold text-xl text-emerald-700 tracking-tight" data-i18n="brand.name">KishanMitre</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500" data-i18n="brand.subtitle">SIH Market Intelligence</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600" aria-label="Main Navigation">
+        <a href="#dashboard" class="hover:text-emerald-600 transition" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#comparison" class="hover:text-emerald-600 transition" data-i18n="nav.comparison">Mandi Comparison</a>
+        <a href="#transport" class="hover:text-emerald-600 transition" data-i18n="nav.transport">Transport</a>
+        <a href="#alerts" class="hover:text-emerald-600 transition" data-i18n="nav.alerts">Alerts</a>
+        <a href="#modules" class="hover:text-emerald-600 transition" data-i18n="nav.modules">Modules</a>
+        <a href="#assistant" class="hover:text-emerald-600 transition" data-i18n="nav.assistant">AI Assistant</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle-btn" type="button" class="km-btn-primary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5" aria-label="Toggle Language">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="lang-toggle-label">हिन्दी / EN</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#dashboard" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.dashboard">Dashboard</a>
+      <a href="#comparison" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.comparison">Mandi Comparison</a>
+      <a href="#transport" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.transport">Transport</a>
+      <a href="#alerts" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.alerts">Alerts</a>
+      <a href="#modules" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.modules">Modules</a>
+      <a href="#assistant" class="block py-1.5 hover:text-emerald-600" data-i18n="nav.assistant">AI Assistant</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="py-12 md:py-18 km-hero-gradient border-b border-emerald-100/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div class="space-y-5">
+          <div class="inline-flex items-center space-x-2 bg-emerald-100 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span data-i18n="hero.badge">Farmer-first market intelligence • Demo Prototype</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight" data-i18n="hero.title">
+            Sell at the right time. Sell at the right mandi.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 max-w-xl" data-i18n="hero.description">
+            KishanMitre brings crop-price history, AI forecasts, mandi net-return comparison, market signals and simple bilingual guidance into one farmer-friendly decision dashboard.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#dashboard" class="km-btn-primary font-semibold px-6 py-3 rounded-xl shadow inline-flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span data-i18n="hero.ctaPrimary">Explore Dashboard</span>
+            </a>
+            <a href="#assistant" class="bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold px-5 py-3 rounded-xl transition inline-flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span data-i18n="hero.ctaSecondary">Ask AI Assistant</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-500 pt-1">
+            <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span id="backend-status-text" data-i18n="hero.connecting">Connecting to KishanMitre API...</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-center">
+          <div class="w-full max-w-xl rounded-2xl overflow-hidden shadow-lg border border-emerald-100 bg-white p-2">
+            <img src="./assets/images/hero-farm.svg" alt="KishanMitre agricultural market intelligence illustration" class="w-full h-auto rounded-xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="bg-emerald-900 text-white py-6" aria-label="Platform highlights">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300" id="stat-history-days">90</div>
+          <div class="text-xs text-emerald-100 uppercase tracking-wider mt-1" data-i18n="stats.history">Historical days</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">7 / 15 / 30</div>
+          <div class="text-xs text-emerald-100 uppercase tracking-wider mt-1" data-i18n="stats.horizons">Forecast horizons</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300" id="stat-net-gain">₹0</div>
+          <div class="text-xs text-emerald-100 uppercase tracking-wider mt-1" data-i18n="stats.netGain">Net gain vs local mandi</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">EN + HI</div>
+          <div class="text-xs text-emerald-100 uppercase tracking-wider mt-1" data-i18n="stats.bilingual">Full bilingual experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="dashboard.title">Farmer-Centric AI Dashboard</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="dashboard.subtitle">Choose crop, state, district, mandi and forecast period, then generate an insight package.</p>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-full self-start md:self-auto" data-i18n="dashboard.demoBadge">
+          Simulated Demo Data Engine
+        </span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="dashboard-error" class="hidden mb-6 bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3">
+        <span id="dashboard-error-text"></span>
+        <button type="button" id="dashboard-error-close" class="text-red-600 hover:text-red-800 font-bold text-lg leading-none">&times;</button>
+      </div>
+
+      <!-- Selector Controls -->
+      <div class="km-card p-5 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+          <div>
+            <label for="select-crop" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="controls.crop">Crop</label>
+            <select id="select-crop" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="wheat">Wheat (Gehun)</option>
+              <option value="paddy">Paddy (Dhan)</option>
+              <option value="mustard">Mustard (Sarson)</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-state" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="controls.state">State</label>
+            <select id="select-state" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Haryana">Haryana</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-district" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="controls.district">District</label>
+            <select id="select-district" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Ghaziabad">Ghaziabad</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-mandi" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="controls.mandi">Mandi</label>
+            <select id="select-mandi" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Ghaziabad Mandi">Ghaziabad Mandi</option>
+            </select>
+          </div>
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="controls.horizon">Forecast Period</span>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Forecast Horizon">
+              <button type="button" class="km-horizon-btn rounded-lg py-2.5 text-xs font-bold" data-horizon="7">7D</button>
+              <button type="button" class="km-horizon-btn active rounded-lg py-2.5 text-xs font-bold" data-horizon="15">15D</button>
+              <button type="button" class="km-horizon-btn rounded-lg py-2.5 text-xs font-bold" data-horizon="30">30D</button>
+            </div>
+          </div>
+          <div>
+            <button id="generate-insight-btn" type="button" class="w-full km-btn-primary font-semibold p-2.5 rounded-lg text-sm shadow flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="generate-btn-label" data-i18n="controls.generate">Generate Insight</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics Overview -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="km-card km-metric-card p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="metrics.demand">Demand index</span>
+            <i data-lucide="gauge" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"><span id="metric-demand">--</span><span class="text-sm font-medium text-slate-400"> / 100</span></div>
+          <div class="text-xs text-slate-500 mt-1" id="metric-price-sub">--</div>
+        </div>
+
+        <div class="km-card km-metric-card p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="metrics.arrivals">Market arrivals</span>
+            <i data-lucide="package" class="w-4 h-4 text-blue-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" id="metric-arrivals">--</div>
+          <div class="text-xs text-slate-500 mt-1" id="metric-arrivals-sub">--</div>
+        </div>
+
+        <div class="km-card km-metric-card p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="metrics.weather">Weather suitability</span>
+            <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" id="metric-weather">--</div>
+          <div class="text-xs text-slate-500 mt-1" data-i18n="metrics.weatherSub">Simulated transport window</div>
+        </div>
+
+        <div class="km-card km-metric-card signal-bullish p-5" id="metric-signal-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="metrics.signal">Market signal</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2" id="metric-signal">--</div>
+          <div class="text-xs text-slate-500 mt-1" id="metric-signal-sub">--</div>
+        </div>
+      </div>
+
+      <!-- Charts & Forecast Grid -->
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Trend Chart -->
+        <div class="lg:col-span-2 km-card p-5 sm:p-6 relative">
+          <div id="chart-loading" class="km-loading-overlay hidden">
+            <div class="km-spinner-dark"></div>
+            <span class="text-xs font-semibold text-emerald-800" data-i18n="common.loading">Updating market insights...</span>
+          </div>
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900" data-i18n="chart.title">Price &amp; Demand Trend (90 Days + Forecast)</h3>
+              <p class="text-xs text-slate-500 mt-0.5" id="chart-subtitle" data-i18n="chart.subtitle">Graph updates dynamically when crop, location, or forecast horizon changes.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 font-medium">
+              <span class="flex items-center"><span class="w-3 h-3 bg-emerald-600 rounded-full inline-block mr-1.5"></span><span data-i18n="chart.observed">Observed</span></span>
+              <span class="flex items-center"><span class="w-3 h-3 bg-blue-600 rounded-full inline-block mr-1.5"></span><span data-i18n="chart.forecast">Demo Forecast</span></span>
+              <span class="flex items-center"><span class="w-3 h-3 bg-amber-400 rounded-full inline-block mr-1.5"></span><span data-i18n="chart.demand">Demand Index</span></span>
+            </div>
+          </div>
+          <div class="km-chart-wrapper">
+            <canvas id="priceTrendChart" aria-label="Crop price and demand trend chart"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-3" data-i18n="common.disclaimerShort">Note: Simulated demo values for SIH prototype presentation — not live mandi trading data.</p>
+        </div>
+
+        <!-- Forecast Card -->
+        <div class="km-card p-5 sm:p-6 flex flex-col justify-between relative">
+          <div id="forecast-loading" class="km-loading-overlay hidden">
+            <div class="km-spinner-dark"></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-lg text-slate-900" data-i18n="forecast.title">AI Price Predictor</h3>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200" data-i18n="forecast.demoTag">Demo Model</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="forecast.subtitle">Short-term simulated forecast based on selected crop &amp; location.</p>
+          </div>
+
+          <div class="my-5 text-center bg-emerald-50 p-5 rounded-xl border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-800 uppercase tracking-wider" id="forecast-horizon-label">15-Day Demo Forecast</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700 mt-2">
+              <span id="forecast-price">₹--</span>
+              <span class="text-xs font-medium text-slate-600" data-i18n="common.perQtl">/ qtl</span>
+            </div>
+            <div class="text-xs font-bold mt-1.5" id="forecast-change">--</div>
+            <div class="mt-3">
+              <span id="forecast-rec-badge" class="km-rec-badge km-rec-hold">HOLD</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm border-t border-slate-100 pt-4">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="forecast.current">Current demo price</span>
+              <strong class="text-slate-800" id="forecast-current">₹--</strong>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="forecast.window">Decision window</span>
+              <strong class="text-slate-800 text-right" id="forecast-window">--</strong>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="forecast.alert">Market alert</span>
+              <strong class="text-slate-800 text-right" id="forecast-alert">--</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Mandi Comparison Section -->
+    <section id="comparison" class="py-14 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="comparison.title">Cross-Mandi Net Return Comparison</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="comparison.subtitle">Net Price = Crop Price − Transportation Cost. Ranked by highest estimated net return.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            <span data-i18n="comparison.qtyLabel">Batch Qty (qtl):</span>
+            <input id="comparison-qty" type="number" min="1" max="500" value="50" class="w-16 border border-slate-300 rounded px-2 py-1 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Best Mandi Highlight -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-white border border-emerald-200 px-3 py-1 rounded-full">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span data-i18n="comparison.bestBadge">Best Mandi Recommendation</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-emerald-900 mt-4" id="best-mandi-name">--</h3>
+              <p class="text-sm text-emerald-800 mt-1" id="best-mandi-desc">--</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-100">
+                <div class="text-[11px] font-semibold text-slate-500" data-i18n="comparison.bestNet">Best net / qtl</div>
+                <div class="text-xl font-extrabold text-emerald-700 mt-0.5" id="best-mandi-net">₹--</div>
+              </div>
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-100">
+                <div class="text-[11px] font-semibold text-slate-500" data-i18n="comparison.totalReturn">Est. total return</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5" id="best-mandi-total">₹--</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ranked Table -->
+          <div class="lg:col-span-2 km-card overflow-hidden">
+            <div class="overflow-x-auto km-scroll">
+              <table class="w-full text-left km-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="table.rank">Rank</th>
+                    <th data-i18n="table.mandi">Mandi Name</th>
+                    <th data-i18n="table.distance">Distance</th>
+                    <th data-i18n="table.price">Crop Price</th>
+                    <th data-i18n="table.transport">Transport Cost</th>
+                    <th data-i18n="table.net">Net Price</th>
+                  </tr>
+                </thead>
+                <tbody id="mandi-comparison-tbody">
+                  <tr>
+                    <td colspan="6" class="text-center text-slate-400 py-8" data-i18n="common.loading">Loading comparison...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transport Cost Optimizer Section -->
+    <section id="transport" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="transport.title">Transportation Cost Optimizer</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="transport.subtitle">Estimate gross value, freight and handling charges, net profit, and net return per quintal.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Form -->
+        <form id="transport-form" class="km-card p-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calc-price" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="transport.priceLabel">Expected Mandi Price (₹/qtl)</label>
+              <input id="calc-price" type="number" min="1" step="1" value="2450" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" required />
+            </div>
+            <div>
+              <label for="calc-quantity" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="transport.qtyLabel">Quantity (quintals)</label>
+              <input id="calc-quantity" type="number" min="1" step="1" value="50" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" required />
+            </div>
+            <div>
+              <label for="calc-trip-cost" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="transport.tripLabel">Transport Cost per Trip (₹)</label>
+              <input id="calc-trip-cost" type="number" min="0" step="10" value="1800" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" required />
+            </div>
+            <div>
+              <label for="calc-distance" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="transport.distanceLabel">Distance (km)</label>
+              <input id="calc-distance" type="number" min="0" step="1" value="34" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" required />
+            </div>
+          </div>
+          <div>
+            <label for="calc-other" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="transport.otherLabel">Optional Additional Charges (loading, weighing, etc. ₹)</label>
+            <input id="calc-other" type="number" min="0" step="10" value="300" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="calc-submit-btn" class="km-btn-primary font-semibold px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-2">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span data-i18n="transport.calculate">Calculate Net Profit</span>
+            </button>
+            <button type="button" id="calc-sync-btn" class="border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-4 py-2.5 rounded-lg text-sm transition" data-i18n="transport.useBest">
+              Use Best Mandi Rate
+            </button>
+          </div>
+        </form>
+
+        <!-- Results -->
+        <div class="km-card p-6 flex flex-col justify-between bg-gradient-to-br from-white to-emerald-50/40">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-500 font-semibold" data-i18n="transport.gross">Gross Crop Value</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-1" id="res-gross">₹--</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-500 font-semibold" data-i18n="transport.freight">Transport Exp.</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-1" id="res-transport">₹--</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-500 font-semibold" data-i18n="transport.otherExp">Other Expenses</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-1" id="res-other">₹--</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-500 font-semibold" data-i18n="transport.totalExp">Total Expenses</div>
+              <div class="text-lg font-extrabold text-amber-700 mt-1" id="res-total-exp">₹--</div>
+            </div>
+            <div class="bg-emerald-600 text-white rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-100 font-semibold" data-i18n="transport.netProfit">Net Profit</div>
+              <div class="text-lg font-extrabold mt-1" id="res-net-profit">₹--</div>
+            </div>
+            <div class="bg-emerald-900 text-white rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-200 font-semibold" data-i18n="transport.netPerQtl">Net Return / qtl</div>
+              <div class="text-lg font-extrabold mt-1" id="res-net-qtl">₹--</div>
+            </div>
+          </div>
+
+          <div class="mt-5 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-900 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+            <p id="res-recommendation">--</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anomaly Alerts Section -->
+    <section id="alerts" class="py-14 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="alerts.title">Market Anomaly Alerts</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="alerts.subtitle">Simulated alerts highlighting price spikes, dips, arrival pressure, and demand shifts.</p>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full self-start sm:self-auto" data-i18n="alerts.demoBadge">
+            Demo Alerts Only
+          </span>
+        </div>
+        <div id="alerts-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Functional Modules Section -->
+    <section id="modules" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="modules.title">System Functional Modules</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="modules.subtitle">Each module is wired end-to-end in this SIH prototype via the Express REST API.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">📈</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.trendTitle">Trend Engine</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.trendDesc">Interactive 90-day price and demand history powered by Chart.js and dynamic API filters.</p>
+        </div>
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">🔮</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.predictorTitle">Price Predictor</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.predictorDesc">7, 15 and 30-day simulated forecast with HOLD / SELL SOON / SELL NOW guidance.</p>
+        </div>
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">🗺️</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.mandiTitle">Mandi Comparison</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.mandiDesc">State- and district-aware mandi ranking after deducting estimated transport cost.</p>
+        </div>
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">⚠️</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.alertsTitle">Anomaly Alerts</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.alertsDesc">Flags demo price spikes, sudden drops, high arrivals, and demand fluctuations.</p>
+        </div>
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">🌐</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.bilingualTitle">Bilingual Support</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.bilingualDesc">Switch the entire interface, dashboard, tables, and assistant between English and Hindi.</p>
+        </div>
+        <div class="km-card km-card-hover p-6">
+          <div class="text-3xl mb-3">🚚</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="modules.transportTitle">Transport Optimizer</h3>
+          <p class="text-sm text-slate-600" data-i18n="modules.transportDesc">Calculate gross crop value, expenses, net profit, and net return per quintal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="assistant" class="py-14 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900" data-i18n="assistant.title">KishanMitre AI Assistant</h2>
+          <p class="text-slate-600 text-sm mt-2" data-i18n="assistant.subtitle">Rule-based bilingual demo assistant using your currently selected crop, mandi, and forecast horizon.</p>
+          <div class="mt-5 space-y-2" id="assistant-suggestions">
+            <button type="button" class="km-suggestion-btn" data-prompt-key="assistant.q1" data-i18n="assistant.q1">Should I sell this crop now?</button>
+            <button type="button" class="km-suggestion-btn" data-prompt-key="assistant.q2" data-i18n="assistant.q2">Which mandi gives the best net price?</button>
+            <button type="button" class="km-suggestion-btn" data-prompt-key="assistant.q3" data-i18n="assistant.q3">Why did the recommendation change?</button>
+            <button type="button" class="km-suggestion-btn" data-prompt-key="assistant.q4" data-i18n="assistant.q4">What is the expected price of wheat?</button>
+            <button type="button" class="km-suggestion-btn" data-prompt-key="assistant.q5" data-i18n="assistant.q5">How can I increase my net profit?</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+              <span class="font-bold text-sm text-slate-800" data-i18n="assistant.chatHeader">KishanMitre Assistant</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800" data-i18n="assistant.modeTag">Demo Rule-Based</span>
+          </div>
+
+          <div id="chat-messages" class="km-chat-messages km-scroll mb-4" aria-live="polite">
+            <div class="km-msg-bot" data-i18n="assistant.welcome">
+              Namaste! Ask me about selling timing, best net-return mandi, expected prices, or how to increase net profit.
+            </div>
+          </div>
+
+          <form id="assistant-form" class="flex gap-2">
+            <input id="assistant-input" type="text" placeholder="Type your question in English or Hindi..." data-i18n-placeholder="assistant.placeholder" class="flex-grow border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" autocomplete="off" />
+            <button id="assistant-send-btn" type="submit" class="km-btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5">
+              <span data-i18n="assistant.send">Send</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6 items-start">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 text-white font-bold text-lg">
+          <span>🌾</span>
+          <span data-i18n="brand.name">KishanMitre</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-md" data-i18n="footer.about">
+          Smart Crop Price &amp; Mandi Intelligence — built as a Smart India Hackathon (SIH) prototype by Mausam Kumar &amp; Team.
+        </p>
+      </div>
+      <div class="space-y-2 md:text-right">
+        <p class="text-xs text-amber-300 font-medium" data-i18n="footer.disclaimer">
+          Demo prices, forecasts, alerts, and market signals are simulated for prototype presentation and are not live government data or trading advice.
+        </p>
+        <p class="text-xs text-slate-500">Smart India Hackathon (SIH) • Team KishanMitre</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Frontend JavaScript Modules -->
+  <script src="./js/language.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/forecast.js"></script>
+  <script src="./js/mandi.js"></script>
+  <script src="./js/transport.js"></script>
+  <script src="./js/alerts.js"></script>
+  <script src="./js/assistant.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

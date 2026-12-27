@@ -1,0 +1,204 @@
+/* KishanMitre — Dashboard, Charts, Comparison Table & Chat Styles */
+
+.km-metric-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.km-metric-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #059669, #34d399);
+  opacity: 0.85;
+}
+
+.km-metric-card.signal-bullish::after {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.km-metric-card.signal-neutral::after {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.km-metric-card.signal-bearish::after {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.km-horizon-btn {
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  transition: all 0.15s ease;
+}
+
+.km-horizon-btn:hover {
+  border-color: #059669;
+  color: #064e3b;
+}
+
+.km-horizon-btn.active {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 2px 6px -2px rgba(5, 150, 105, 0.55);
+}
+
+.km-chart-wrapper {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.km-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(2px);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.km-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.km-rec-hold {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.km-rec-sell-soon {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.km-rec-sell-now {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+/* Comparison table */
+.km-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  font-weight: 700;
+  padding: 0.75rem 0.9rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.km-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.km-table tr.km-best-row {
+  background-color: #ecfdf5;
+}
+
+.km-table tr.km-best-row td {
+  font-weight: 600;
+  color: #064e3b;
+  border-bottom-color: #a7f3d0;
+}
+
+.km-table tr:hover:not(.km-best-row) {
+  background-color: #f8fafc;
+}
+
+/* Alert cards */
+.km-alert-warning {
+  background-color: #fffbeb;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.km-alert-danger {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.km-alert-info {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+/* Assistant Chat */
+.km-chat-messages {
+  height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-right: 0.25rem;
+}
+
+.km-msg-bot {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  padding: 0.75rem 1rem;
+  max-width: 85%;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.km-msg-user {
+  align-self: flex-end;
+  background-color: #059669;
+  color: #ffffff;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  padding: 0.7rem 1rem;
+  max-width: 85%;
+  font-size: 0.875rem;
+}
+
+.km-suggestion-btn {
+  text-align: left;
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.km-suggestion-btn:hover {
+  background-color: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #064e3b;
+}
+
+.km-mobile-menu {
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}

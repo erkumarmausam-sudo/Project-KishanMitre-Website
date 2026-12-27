@@ -1,0 +1,146 @@
+/* KishanMitre — Core Styles & Theme Tokens */
+:root {
+  --km-primary: #059669;
+  --km-primary-dark: #047857;
+  --km-dark: #064e3b;
+  --km-light: #ecfdf5;
+  --km-bg: #f8fafc;
+  --km-surface: #ffffff;
+  --km-border: #e2e8f0;
+  --km-text: #1e293b;
+  --km-muted: #64748b;
+  --km-accent-blue: #2563eb;
+  --km-accent-amber: #d97706;
+  --km-accent-red: #dc2626;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--km-bg);
+  color: var(--km-text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.km-glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.km-hero-gradient {
+  background: radial-gradient(circle at 12% 18%, #d1fae5 0%, rgba(236, 253, 245, 0.72) 38%, #ffffff 78%);
+}
+
+.km-card {
+  background-color: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.km-card-hover:hover {
+  border-color: #a7f3d0;
+  box-shadow: 0 10px 24px -12px rgba(5, 150, 105, 0.2);
+  transform: translateY(-2px);
+}
+
+.km-btn-primary {
+  background-color: var(--km-primary);
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.km-btn-primary:hover:not(:disabled) {
+  background-color: var(--km-primary-dark);
+  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.55);
+}
+
+.km-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.km-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Loading spinner */
+.km-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 9999px;
+  animation: km-spin 0.75s linear infinite;
+  display: inline-block;
+}
+
+.km-spinner-dark {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #d1fae5;
+  border-top-color: var(--km-primary);
+  border-radius: 9999px;
+  animation: km-spin 0.75s linear infinite;
+}
+
+@keyframes km-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast notification */
+#toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 340px;
+}
+
+.km-toast {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.25);
+  animation: km-fade-up 0.2s ease;
+}
+
+@keyframes km-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar polish for chat & tables */
+.km-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.km-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.km-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.km-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
